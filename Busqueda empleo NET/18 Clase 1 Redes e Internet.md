@@ -22,17 +22,20 @@ Igual que [[11 Clase 0.1 Datos]]: con examen previo, bloques cortos, pausas de r
 | **Sesión 2** (1.5 h) | Bloque 4: capas y encapsulamiento · Bloque 5: TCP y UDP · Bloque 6: MAC y red local | Cómo viajan los datos sin perderse |
 | **Sesión 3** (1.5 h) | Bloque 7: subredes, gateway, NAT y DHCP · Bloque 8: DNS · Bloque 9: el viaje completo | Cómo sale tu dato a Internet y regresa |
 
-Dentro de cada sesión:
+Minuto a minuto. **Los tiempos de cada bloque incluyen su práctica en PowerShell.**
 
-| Minuto | Qué haces | Técnica |
-| --- | --- | --- |
-| 0–5 | Sesión 1: examen previo. Sesiones 2 y 3: escribes de memoria lo de la sesión anterior | Pretest / recuperación activa |
-| 5–30 | Primer bloque, con su práctica en la terminal | Bloque de foco |
-| 30–35 | Pausa. Al volver, escribes de memoria lo del bloque | Recuperación activa |
-| 35–60 | Segundo bloque | Práctica deliberada |
-| 60–65 | Pausa sin pantalla | Descanso real |
-| 65–80 | Tercer bloque | Fragmentación |
-| 80–90 | 2 minutos de Feynman en voz alta y glosario | Técnica Feynman |
+| Minuto | Sesión 1 | Sesión 2 | Sesión 3 | Técnica |
+| --- | --- | --- | --- | --- |
+| 0–5 | Examen previo | Volcado de memoria de la sesión 1 | Volcado de memoria de las sesiones 1 y 2 | Pretest / recuperación activa |
+| Primer foco | 5–40 · Bloques 1 y 2 (10 + 25 min) | 5–30 · Bloque 4 (25 min) | 5–30 · Bloque 7 (25 min) | Bloque de foco |
+| Pausa de recuperación | 40–45 | 30–35 | 30–35 | Recuperación activa |
+| Segundo foco | 45–75 · Bloque 3 (30 min) | 35–60 · Bloque 5 (25 min) | 35–55 · Bloque 8 (20 min) | Práctica deliberada |
+| Pausa sin pantalla | 75–80 | 60–65 | 55–60 | Descanso real |
+| Tercer foco | — | 65–80 · Bloque 6 (15 min) | 60–75 · Bloque 9 (15 min) | Fragmentación |
+| Diagnóstico | — | — | 75–80 · "La app no abre" | Aplicación |
+| 80–90 | Feynman y glosario | Feynman y glosario | Feynman y glosario | Técnica Feynman |
+
+**Marcado como opcional:** las 7 capas de OSI completas y la lista larga de puertos. Léelas, pero no las memorices en esta pasada; lo obligatorio está señalado en cada bloque.
 
 **Regla:** las prácticas se hacen en tu computadora, en **PowerShell** (la terminal de Windows que ya usaste con `dotnet`). Todos los comandos de esta clase solo **leen** información; no cambian nada. Puedes correrlos en la PC de DiSí, pero **no copies a la bóveda IPs ni nombres de servidores de DiSí**: son datos internos de la empresa.
 
@@ -84,7 +87,7 @@ Una **computadora servidor** es solo una computadora dedicada a correr programas
 
 **En DiSí la cadena completa es:** navegador (cliente) → IIS con tu app (servidor para el navegador) → la app abre su propia conexión a Oracle (cliente de la base de datos) → Oracle (servidor). Una sola página puede involucrar varios pares cliente-servidor.
 
-## Bloque 2. La dirección IP (20 min)
+## Bloque 2. La dirección IP (25 min)
 
 ### Qué es
 
@@ -166,7 +169,7 @@ ping 127.0.0.1
 
 Cierra la clase. Escribe de memoria: qué es una red, un protocolo, cliente y servidor, una IP, por qué 0–255, pública vs. privada y localhost. Compara y marca lo que faltó.
 
-## Bloque 3. Puertos (25 min)
+## Bloque 3. Puertos (30 min)
 
 ### El problema
 
@@ -183,7 +186,9 @@ La IP lleva los datos **hasta la máquina**. Pero en una máquina corren muchos 
 
 **¿Por qué hasta 65,535?** Porque el número de puerto se guarda en **16 bits**: 2¹⁶ = 65,536 combinaciones, de 0 a 65,535. Es el ejercicio extra 5 de la clase 0.1.
 
-### Puertos que debes saber de memoria
+### Puertos que debes conocer
+
+**Obligatorios:** 80, 443, 53 y 1521. **Repaso opcional:** el resto de la tabla.
 
 | Puerto | Protocolo | Para qué | Dónde lo ves |
 | --- | --- | --- | --- |
@@ -313,7 +318,7 @@ Es un modelo **teórico** más detallado. Casi nadie lo implementa tal cual, per
 
 **Para memorizarlas de abajo hacia arriba** (Física, Enlace, Red, Transporte, Sesión, Presentación, Aplicación): *"**F**ui **E**n **R**ápido **T**ren **S**in **P**agar **A**siento"*.
 
-Las tres que más vas a oír: **capa 3** (IP, routers), **capa 4** (TCP/UDP, puertos) y **capa 7** (HTTP).
+**Obligatorio:** las tres que más vas a oír, **capa 3** (IP, routers), **capa 4** (TCP/UDP, puertos) y **capa 7** (HTTP). La lista completa y la frase son **repaso opcional**.
 
 ### Pausa de recuperación (5 min)
 
@@ -328,7 +333,7 @@ Los dos protocolos de la capa de transporte. Los dos usan puertos; la diferencia
 La capa de Internet (IP) hace **su mejor esfuerzo**, pero **no garantiza nada**: un paquete se puede perder (un router saturado lo tira), llegar duplicado o llegar desordenado (el paquete 5 llega antes que el 4, porque tomó un camino más corto). Para una página web, un estado de cuenta o un pago, eso es inaceptable.
 
 > **Definición para entrevista: ¿qué es TCP?**
-> **TCP** (*Transmission Control Protocol*) es el protocolo de transporte que garantiza que los datos lleguen **completos, en orden y sin duplicados**. Primero **establece una conexión** (el *three-way handshake*), luego **numera** cada pedazo de datos, el receptor **confirma** lo que recibió y lo que no se confirma **se reenvía**. HTTP 1.1 y HTTP/2 viajan sobre TCP.
+> **TCP** (*Transmission Control Protocol*) es el protocolo de transporte que entrega a la aplicación un **flujo de bytes en orden y sin duplicados**. Primero **establece una conexión** (el *three-way handshake*), luego **numera** los bytes, el receptor **confirma** lo que recibió y lo que no se confirma **se reenvía**. Si la red falla demasiado, TCP **no puede forzar la entrega**: la conexión se corta y la aplicación recibe un error. HTTP/1.1 y HTTP/2 viajan sobre TCP.
 
 ### Cómo lo garantiza
 
@@ -341,7 +346,7 @@ La capa de Internet (IP) hace **su mejor esfuerzo**, pero **no garantiza nada**:
 
 ### El three-way handshake
 
-Antes de mandar datos, TCP **abre la conexión** con tres mensajes. Sirve para que los dos lados confirmen que el otro existe, que puede responder, y para acordar los números de secuencia iniciales.
+Antes de mandar datos, TCP **abre la conexión** con tres mensajes. Sirve para que los dos lados confirmen que el otro existe, que puede responder, y para acordar los números de secuencia iniciales. Puede fallar: si nadie escucha en ese puerto, el servidor rechaza la conexión, y si un firewall tira el SYN, el cliente espera hasta agotar el tiempo.
 
 ```mermaid
 sequenceDiagram
@@ -363,14 +368,14 @@ Para cerrar, TCP usa otro intercambio (FIN y ACK). Después del cierre, la conex
 ### UDP: rápido y sin garantías
 
 > **Definición para entrevista: ¿qué es UDP?**
-> **UDP** (*User Datagram Protocol*) manda los datos **sin abrir conexión, sin numerar, sin confirmar y sin reenviar**. Es más rápido y ligero que TCP, pero un dato puede perderse o llegar desordenado. Se usa cuando la **rapidez importa más que la perfección** o cuando la aplicación se encarga de las garantías por su cuenta.
+> **UDP** (*User Datagram Protocol*) trae **menos mecanismos incorporados** que TCP: manda cada mensaje **sin abrir conexión, sin numerar, sin confirmar y sin reenviar**. Un mensaje puede perderse, duplicarse o llegar desordenado, y si eso importa, **la aplicación se encarga**. Es más ligero, pero que resulte más rápido **depende del caso**. Se usa cuando un dato tardío ya no sirve (video, voz) o cuando la aplicación quiere controlar sus propias garantías.
 
 | | TCP | UDP |
 | --- | --- | --- |
 | Conexión | Sí, con handshake | No |
-| Llegan todos | Garantizado (reenvía) | No garantizado |
+| Llegan todos | Reenvía lo perdido; si no puede, la conexión falla con error | No reenvía; si importa, lo hace la aplicación |
 | En orden | Garantizado | No garantizado |
-| Velocidad | Más lento (esperas, confirmaciones) | Más rápido |
+| Costo | Handshake al inicio y confirmaciones constantes | Menos mecanismos; el rendimiento real depende del caso |
 | Analogía | Correo certificado con acuse de recibo | Volantes lanzados desde un avión |
 | Se usa en | Web (HTTP 1.1 y 2), correo, bases de datos (Oracle, SQL Server), escritorio remoto | DNS, videollamadas, juegos en línea, transmisiones en vivo |
 
@@ -424,7 +429,7 @@ En voz alta, 2 minutos: **cómo viaja una página web desde el servidor hasta tu
 
 Antes de leer: 5 minutos escribiendo de memoria todo lo de las sesiones 1 y 2.
 
-## Bloque 7. Subred, gateway, NAT y DHCP (30 min)
+## Bloque 7. Subred, gateway, NAT y DHCP (25 min)
 
 ### Subred y máscara
 
@@ -584,26 +589,28 @@ ipconfig /displaydns
 Get-Content C:\Windows\System32\drivers\etc\hosts
 ```
 
-1. `nslookup` te dice **qué servidor DNS respondió** (tu resolvedor) y la IP. "Respuesta no autoritativa" significa que vino de un caché, no del servidor autoritativo.
+1. `nslookup` te dice **qué servidor DNS respondió** (tu resolvedor) y la IP. "Respuesta no autoritativa" significa que respondió un **resolvedor sin autoridad sobre ese nombre** (no es el servidor oficial del dominio). Pudo haberle preguntado al autoritativo en ese momento o haber usado su caché; el mensaje no dice cuál de las dos.
 2. `Resolve-DnsName` con `-Type MX` muestra los servidores de correo de Google. Prueba también `-Type TXT`.
 3. `ipconfig /displaydns` muestra el caché DNS de tu Windows: todo lo que has visitado recientemente, con su TTL restante.
 4. El archivo `hosts` probablemente solo tiene comentarios (líneas con `#`). Los desarrolladores lo usan para apuntar un nombre a `127.0.0.1` y probar un sitio en local con su nombre real.
 
 ## Bloque 9. El viaje completo, hasta TCP (15 min)
 
-Ya tienes todas las piezas. Esta es la primera mitad de la respuesta a *"¿Qué pasa cuando escribes una URL y presionas Enter?"*. Escribes `https://portal.ejemplo.com.mx` en tu laptop de casa:
+Ya tienes todas las piezas. Esta es la primera mitad de la respuesta a *"¿Qué pasa cuando escribes una URL y presionas Enter?"*, para el caso más común: **HTTPS sobre TCP** (HTTP/1.1 o HTTP/2). Escribes `https://portal.ejemplo.com.mx` en tu laptop de casa:
 
 | # | Qué pasa | Capa | Bloque |
 | --- | --- | --- | --- |
 | 1 | El navegador lee la dirección: `https` significa puerto **443** | Aplicación | 3 |
-| 2 | Busca la IP de `portal.ejemplo.com.mx`: caché del navegador, caché de Windows, `hosts`, resolvedor; si nadie la sabe, raíz → `.mx` → autoritativo. Obtiene el registro **A**: `203.0.113.10` | Aplicación (DNS sobre UDP 53) | 8 |
-| 3 | Windows compara con su **máscara**: `203.0.113.10` no está en `192.168.1.0/24`, así que el paquete va a la **puerta de enlace** | Internet | 7 |
-| 4 | Con **ARP** obtiene la **MAC** del router y le entrega el paquete por Wi-Fi o cable | Acceso a red | 6 |
-| 5 | El navegador abre una conexión **TCP**: Windows le asigna un **puerto efímero** (por ejemplo 51000) y manda el **SYN** a `203.0.113.10:443` | Transporte | 3 y 5 |
+| 2 | **DNS** resuelve el nombre: caché del navegador, caché de Windows, `hosts`, resolvedor; si nadie la sabe, raíz → `.mx` → autoritativo. Obtiene el registro **A**: `203.0.113.10` | Aplicación (DNS sobre UDP 53) | 8 |
+| 3 | El navegador pide una conexión **TCP** a `203.0.113.10:443`. Windows le asigna un **puerto efímero** (por ejemplo 51000) y genera el **SYN** | Transporte | 3 y 5 |
+| 4 | Windows **elige la ruta**: compara con su **máscara**; `203.0.113.10` no está en `192.168.1.0/24`, así que el siguiente salto es la **puerta de enlace** | Internet | 7 |
+| 5 | Si no la tiene en su tabla, resuelve con **ARP** la **MAC** del siguiente salto (tu router) y el SYN **sale** por Wi-Fi o cable | Acceso a red | 6 |
 | 6 | El router aplica **NAT**: cambia `192.168.1.10:51000` por su IP pública y un puerto suyo, y lo anota | Internet | 7 |
-| 7 | El paquete cruza Internet **salto por salto**, de router en router, restando 1 al TTL en cada uno | Internet | 7 |
+| 7 | El SYN cruza Internet **salto por salto**, de router en router, restando 1 al TTL en cada uno | Internet | 7 |
 | 8 | El **firewall** del servidor deja pasar el puerto 443. **HTTP.sys** está escuchando ahí por el **binding** del sitio en IIS y responde **SYN-ACK** | Transporte | 3 y 7 |
-| 9 | Tu navegador manda el **ACK**: la conexión queda **abierta** (`ESTABLISHED`), identificada por sus 4 datos | Transporte | 3 y 5 |
+| 9 | Tu navegador manda el **ACK**: se completa el handshake y la conexión queda **abierta** (`ESTABLISHED`), identificada por sus 4 datos | Transporte | 3 y 5 |
+
+**La excepción: HTTP/3.** Como viste en el bloque 5, HTTP/3 no usa TCP sino QUIC sobre UDP: los pasos 3, 8 y 9 cambian por el handshake de QUIC, que ya incluye el cifrado. Los pasos de DNS, ruta, MAC, NAT y saltos son iguales.
 
 **Lo que sigue (próximos bloques de la ruta):** por esa conexión se negocia el cifrado **TLS** (nivel 6 del árbol), viaja la petición **HTTP** (nivel 2), IIS se la pasa al proceso de tu aplicación (`w3wp.exe`), y tu aplicación, para armar la respuesta, abre **otra** conexión TCP, ahora como cliente, hacia Oracle en el puerto **1521**. La respuesta regresa por el mismo camino, deshaciendo el NAT en tu router.
 
@@ -629,11 +636,21 @@ sequenceDiagram
 >
 > La carta va para el **departamento 443** del edificio (el **puerto**), y en el remitente se anota el **departamento 51000** de tu casa (el **puerto efímero**), para que la respuesta regrese a ti y no a tu hermano que está en Teams.
 >
-> Antes de mandar el paquete grande, el navegador toca la puerta tres veces: *"¿hay alguien?"* (**SYN**), *"sí, aquí estoy, ¿tú me oyes?"* (**SYN-ACK**), *"sí, te oigo"* (**ACK**). Es el **three-way handshake** de **TCP**, que además numera cada hoja para que ninguna se pierda ni llegue revuelta.
->
-> Como el domicilio no está en tu colonia (**máscara**), la carta se la das al **portero de tu edificio** (el **router**, tu **puerta de enlace**), al que encuentras por su nombre (**MAC**). El portero tacha tu departamento y pone el domicilio del edificio (**NAT**), anotando en su libreta a quién regresarle la respuesta. La carta pasa de oficina postal en oficina postal (**saltos**), cada una sin conocer el camino completo. Al llegar, el **vigilante** del edificio de la empresa (el **firewall**) la deja pasar al departamento 443, donde la **recepción** (**IIS**, con **HTTP.sys** escuchando) la recibe.
+> Antes de mandar la carta de verdad, el navegador escribe una nota corta: *"¿hay alguien?"* (el **SYN** de **TCP**). Como el domicilio no está en tu colonia (**máscara**), esa nota se la da al **portero de tu edificio** (el **router**, tu **puerta de enlace**), al que encuentra por su nombre (**MAC**). El portero tacha tu departamento y pone el domicilio del edificio (**NAT**), anotando en su libreta a quién regresarle la respuesta. La nota pasa de oficina postal en oficina postal (**saltos**), cada una sin conocer el camino completo. Al llegar, el **vigilante** del edificio de la empresa (el **firewall**) la deja pasar al departamento 443, donde la **recepción** (**IIS**, con **HTTP.sys** escuchando) contesta *"sí, aquí estoy, ¿tú me oyes?"* (**SYN-ACK**), y tu navegador responde *"sí, te oigo"* (**ACK**). Es el **three-way handshake**: a partir de ahí, TCP numera cada hoja para que ninguna llegue revuelta ni repetida.
 
 **Cómo usarla:** cuéntala en voz alta sin mirar, y después cuenta la versión técnica de la tabla. Si te trabas en un paso, vuelve a su bloque.
+
+### Diagnóstico de 5 minutos: "la app no abre"
+
+Un usuario te dice que `portal.ejemplo.com.mx` no abre. Probaste por etapas, de abajo hacia arriba en el viaje, y obtuviste uno de estos tres resultados. Para **cada uno**, di en voz alta **qué comprobaste** (qué pasos del viaje sí funcionan) y **qué revisarías después**:
+
+| Caso | Lo que viste |
+| --- | --- |
+| **A** | `nslookup portal.ejemplo.com.mx` responde que el nombre no existe o no encuentra el servidor |
+| **B** | `nslookup` sí da una IP, pero `Test-NetConnection portal.ejemplo.com.mx -Port 443` termina con `TcpTestSucceeded : False` |
+| **C** | `Test-NetConnection` da `TcpTestSucceeded : True`, pero en el navegador la página sigue sin abrir |
+
+Las respuestas están al final. La idea que debes llevarte: **cada prueba que pasa descarta una etapa** del viaje, y la falla está en la primera etapa que no pasa.
 
 ### Cierre de la sesión 3: Feynman (10 min)
 
@@ -649,7 +666,7 @@ Mézclalos; no los hagas en orden.
 2. Tu laptop es `10.0.5.20/16`. ¿`10.0.200.3` está en tu misma red? ¿Y `10.1.0.3`?
 3. ¿`172.20.1.1` es IP pública o privada? ¿Y `172.32.1.1`?
 4. Escribe `255.255.255.0` en binario. ¿Cuántos bits en 1 tiene?
-5. Un usuario dice "la app no abre". Hiciste `ping` al servidor y no responde. ¿Ya puedes decir que el servidor está caído? ¿Qué harías?
+5. Hiciste `ping` a un servidor y no responde. ¿Ya puedes decir que está caído?
 6. En `netstat` ves `TCP 192.168.1.10:51834 203.0.113.10:443 ESTABLISHED`. ¿Quién es cliente, quién es servidor y qué protocolo de aplicación es probablemente?
 7. ¿Por qué un servidor de base de datos debería tener IP fija y no por DHCP?
 8. Cambiaste el registro A de un dominio hace 10 minutos y a algunos usuarios les sigue abriendo el servidor viejo. ¿Por qué?
@@ -691,8 +708,8 @@ Formato del plugin Spaced Repetition de Obsidian, mazo `fundamentos/1-redes` ([[
 #flashcards/fundamentos/1-redes ¿Qué es localhost? (definición de entrevista)::El nombre de la propia máquina, IP 127.0.0.1 (loopback); lo que se manda ahí nunca sale a la red
 #flashcards/fundamentos/1-redes ¿Qué es un puerto? (definición de entrevista)::Un número de 0 a 65,535 que identifica a qué programa de la máquina va un dato; la IP lleva a la máquina y el puerto al programa
 #flashcards/fundamentos/1-redes ¿Por qué los puertos llegan hasta 65,535?::Se guardan en 16 bits: 2¹⁶ = 65,536 combinaciones
-#flashcards/fundamentos/1-redes Puertos de HTTP, HTTPS, DNS y escritorio remoto::80, 443, 53 y 3389
-#flashcards/fundamentos/1-redes Puertos de Oracle y SQL Server::1521 y 1433
+#flashcards/fundamentos/1-redes Puertos de HTTP, HTTPS y DNS::80, 443 y 53
+#flashcards/fundamentos/1-redes Puerto de Oracle::1521
 #flashcards/fundamentos/1-redes ¿Qué es un puerto efímero?::El puerto temporal y alto que el sistema operativo le asigna al cliente para que le regrese la respuesta
 #flashcards/fundamentos/1-redes ¿Qué 4 datos identifican una conexión TCP?::IP de origen, puerto de origen, IP de destino y puerto de destino
 #flashcards/fundamentos/1-redes ¿Qué es un binding de IIS?::La combinación de IP, puerto y nombre de host en la que escucha un sitio; se configura en el Administrador de IIS, no en web.config
@@ -700,12 +717,11 @@ Formato del plugin Spaced Repetition de Obsidian, mazo `fundamentos/1-redes` ([[
 #flashcards/fundamentos/1-redes Las 4 capas de TCP/IP, de arriba hacia abajo::Aplicación, transporte, Internet y acceso a red
 #flashcards/fundamentos/1-redes ¿Qué dirección usa cada capa de TCP/IP?::Aplicación: nombres · transporte: puerto · Internet: IP · acceso a red: MAC
 #flashcards/fundamentos/1-redes ¿Qué es el encapsulamiento? (definición de entrevista)::Cada capa envuelve los datos de la de arriba con su propio encabezado; el receptor los desenvuelve en orden inverso
-#flashcards/fundamentos/1-redes Las 7 capas de OSI, de abajo hacia arriba::Física, enlace, red, transporte, sesión, presentación, aplicación ("Fui En Rápido Tren Sin Pagar Asiento")
 #flashcards/fundamentos/1-redes ¿En qué capa de OSI están IP, TCP y HTTP?::IP en la 3, TCP en la 4 y HTTP en la 7
 #flashcards/fundamentos/1-redes ¿Qué es un paquete?::Un trozo de datos de hasta unos 1,500 bytes con sus encabezados; cada uno puede tomar un camino distinto
-#flashcards/fundamentos/1-redes ¿Qué es TCP? (definición de entrevista)::Protocolo de transporte que garantiza datos completos, en orden y sin duplicados: abre conexión, numera, confirma y reenvía
+#flashcards/fundamentos/1-redes ¿Qué es TCP? (definición de entrevista)::Protocolo de transporte que entrega un flujo de bytes en orden y sin duplicados: abre conexión, numera, confirma y reenvía; si la red falla demasiado, la conexión se corta con error
 #flashcards/fundamentos/1-redes ¿Qué es el three-way handshake? (definición de entrevista)::Los 3 mensajes que abren una conexión TCP: SYN, SYN-ACK y ACK
-#flashcards/fundamentos/1-redes ¿Qué es UDP? (definición de entrevista)::Protocolo de transporte sin conexión ni garantías: no numera, no confirma, no reenvía; más rápido
+#flashcards/fundamentos/1-redes ¿Qué es UDP? (definición de entrevista)::Protocolo de transporte con menos mecanismos: sin conexión, no numera, no confirma, no reenvía; si importa, lo hace la aplicación. Más ligero; la velocidad depende del caso
 #flashcards/fundamentos/1-redes ¿Qué usa TCP y qué usa UDP?::TCP: web, correo, bases de datos. UDP: DNS, videollamadas, juegos, transmisiones en vivo
 #flashcards/fundamentos/1-redes ¿Por qué conviene reutilizar conexiones (y un solo HttpClient)?::Cada conexión nueva paga el handshake: un viaje de ida y vuelta antes del primer dato
 #flashcards/fundamentos/1-redes ¿Qué es una dirección MAC? (definición de entrevista)::El identificador físico de una tarjeta de red, 6 bytes en hexadecimal; sirve solo dentro de la red local
@@ -725,6 +741,9 @@ Formato del plugin Spaced Repetition de Obsidian, mazo `fundamentos/1-redes` ([[
 #flashcards/fundamentos/1-redes ¿Para qué son los registros MX y TXT?::MX: qué servidores reciben el correo del dominio. TXT: texto libre, sobre todo verificaciones de dueño
 #flashcards/fundamentos/1-redes ¿Por qué un cambio de DNS tarda en verse?::Los resolvedores guardan la respuesta en caché hasta que vence su TTL (propagación DNS)
 #flashcards/fundamentos/1-redes Si ping no responde, ¿el servidor está caído?::No necesariamente: muchos firewalls bloquean ping. Prueba el puerto con Test-NetConnection
+#flashcards/fundamentos/1-redes ¿Qué significa "respuesta no autoritativa" en nslookup?::Que respondió un resolvedor sin autoridad sobre ese nombre; pudo consultar al autoritativo o usar su caché
+#flashcards/fundamentos/1-redes "La app no abre": ¿en qué orden pruebas?::DNS (nslookup), luego TCP al puerto (Test-NetConnection -Port 443), luego lo de arriba de TCP (certificado, HTTP, la app). La falla está en la primera etapa que no pasa
+#flashcards/fundamentos/1-redes ¿En qué cambia el viaje con HTTP/3?::No usa TCP sino QUIC sobre UDP: cambia el handshake; DNS, ruta, MAC, NAT y saltos son iguales
 
 ---
 
@@ -732,6 +751,12 @@ Formato del plugin Spaced Repetition de Obsidian, mazo `fundamentos/1-redes` ([[
 
 Ábrelas solo después de intentarlo.
 
-**Examen previo:** 1) El número que identifica a una máquina en la red (su domicilio); IPv4 son 4 bytes. 2) Porque en una máquina hay muchos programas usando la red; el puerto dice a cuál va el dato. 3) Tu propia máquina, `127.0.0.1`; lo que mandas ahí no sale a la red. 4) Traduce nombres de dominio a IPs. 5) TCP abre conexión y garantiza que todo llegue completo y en orden; UDP no garantiza nada pero es más rápido. 6) Por NAT: tu laptop tiene IP privada y el router solo deja entrar respuestas a conexiones abiertas desde adentro. 7) Los 9 pasos del bloque 9: DNS, máscara y gateway, NAT, saltos y handshake TCP con el puerto 443.
+**Examen previo:** 1) El número que identifica a una máquina en la red (su domicilio); IPv4 son 4 bytes. 2) Porque en una máquina hay muchos programas usando la red; el puerto dice a cuál va el dato. 3) Tu propia máquina, `127.0.0.1`; lo que mandas ahí no sale a la red. 4) Traduce nombres de dominio a IPs. 5) TCP abre conexión y entrega los bytes en orden y sin duplicados, reenviando lo perdido (y si no puede, la conexión falla con error); UDP no abre conexión ni reenvía: tiene menos mecanismos y, si se necesitan garantías, las pone la aplicación. 6) Por NAT: tu laptop tiene IP privada y el router solo deja entrar respuestas a conexiones abiertas desde adentro. 7) Los 9 pasos del bloque 9: DNS resuelve, TCP genera el SYN, Windows elige la ruta (máscara y gateway) y resuelve la MAC, NAT, saltos y se completa el handshake en el puerto 443.
 
-**Extra:** 1) 254 en `/24`; 65,534 en `/16` (2¹⁶ − 2). 2) `10.0.200.3` sí (los primeros 16 bits, `10.0`, coinciden); `10.1.0.3` no (el segundo octeto es distinto). 3) `172.20.1.1` es privada (está entre 172.16 y 172.31); `172.32.1.1` es pública. 4) `11111111.11111111.11111111.00000000`: 24 bits en 1. 5) No: el firewall puede bloquear `ping`. Prueba el puerto del servicio con `Test-NetConnection servidor -Port 443`, y revisa DNS con `nslookup`. 6) Tu laptop (`192.168.1.10`, puerto efímero 51834) es el cliente; `203.0.113.10` en el 443 es el servidor; probablemente HTTPS. 7) Porque los clientes (las apps, en su cadena de conexión) necesitan encontrarlo siempre en la misma dirección; con DHCP podría cambiar. 8) Por el caché: los resolvedores siguen usando la IP vieja hasta que vence el TTL del registro. 9) TCP en la 4, IP en la 3, HTTP en la 7. 10) Video en vivo: UDP, porque reenviar un cuadro viejo no sirve y la rapidez importa más. Estado de cuenta: TCP, porque no se puede perder ni desordenar un solo byte.
+**Extra:** 1) 254 en `/24`; 65,534 en `/16` (2¹⁶ − 2). 2) `10.0.200.3` sí (los primeros 16 bits, `10.0`, coinciden); `10.1.0.3` no (el segundo octeto es distinto). 3) `172.20.1.1` es privada (está entre 172.16 y 172.31); `172.32.1.1` es pública. 4) `11111111.11111111.11111111.00000000`: 24 bits en 1. 5) No: el firewall puede bloquear `ping`. Prueba el puerto del servicio con `Test-NetConnection servidor -Port 443`. 6) Tu laptop (`192.168.1.10`, puerto efímero 51834) es el cliente; `203.0.113.10` en el 443 es el servidor; probablemente HTTPS. 7) Porque los clientes (las apps, en su cadena de conexión) necesitan encontrarlo siempre en la misma dirección; con DHCP podría cambiar. 8) Por el caché: los resolvedores siguen usando la IP vieja hasta que vence el TTL del registro. 9) TCP en la 4, IP en la 3, HTTP en la 7. 10) Video en vivo: UDP, porque reenviar un cuadro viejo no sirve y la rapidez importa más. Estado de cuenta: TCP, porque no se puede perder ni desordenar un solo byte.
+
+**Diagnóstico de 5 minutos:**
+- **Caso A, el nombre no resuelve.** Comprobaste que la falla está en la primera etapa, DNS: todavía no hubo ni un SYN. Revisa que el nombre esté bien escrito, el archivo `hosts`, si otros nombres sí resuelven (si ninguno resuelve, el problema es tu resolvedor o tu conexión; si solo ese falla, falta o está mal el registro A o CNAME del dominio).
+- **Caso B, resuelve pero TCP al 443 falla.** DNS funciona; la falla está entre tu máquina y el puerto del servidor. Revisa que la IP sea la correcta (una IP vieja por caché o propagación), un firewall o proxy en el camino (el tuyo, el de la red de la empresa o el del servidor), que alguien escuche en ese puerto (el sitio iniciado en IIS y su binding en el 443) y, con `tracert`, hasta qué salto llegas.
+- **Caso C, TCP funciona pero la página no abre.** DNS, ruta y transporte están bien: el problema está **arriba de TCP**. Revisa el certificado y el cifrado (TLS, nivel 6), la respuesta HTTP y su código de estado en F12 → Network (nivel 2), y la aplicación: el grupo de aplicaciones detenido, un error al arrancar o que la app no llegue a Oracle en el 1521. Son los próximos bloques de la ruta.
+

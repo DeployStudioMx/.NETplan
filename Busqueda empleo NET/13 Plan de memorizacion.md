@@ -79,8 +79,8 @@ flashcards
 │       └── dudas                   8
 └── fundamentos
     ├── 0-1-datos                  17
-    └── 1-redes                    46
-                         Total:   258
+    └── 1-redes                    48
+                         Total:   260
 ```
 
 Si los números no coinciden, avísame con una captura antes de repasar.
@@ -250,7 +250,7 @@ Una fila por unidad. Se actualiza cuando estudias una unidad nueva y después de
 | Teoría C#, sección 6 | `csharp/s6-metodos` | 18 | — | — | — | Sin estudiar |
 | Teoría C#, sección 7 | `csharp/s7-convenciones` | 12 | — | — | — | Sin estudiar |
 | Clase 0.1 Datos | `fundamentos/0-1-datos` | 17 | Por confirmar | — | — | Por confirmar si ya se estudió |
-| Clase 1 Redes e Internet | `fundamentos/1-redes` | 46 | Desde el 30 nov (3 sesiones) | Al día siguiente de la sesión 3 | Día 8 después de la sesión 3 | Por empezar |
+| Clase 1 Redes e Internet | `fundamentos/1-redes` | 48 | Desde el 30 nov (3 sesiones) | Al día siguiente de la sesión 3 | Día 8 después de la sesión 3 | Por empezar |
 | Laboratorio 6 oct | `csharp/lab-primer-proyecto` | 27 (15 + 4 errores + 8 dudas) | 24 oct (en curso: laboratorios 0 a 2) | 25 oct | 24 oct, lab 2: 7.5 | Falta el laboratorio 3 (en curso) |
 
 ## Historia para recordar el recorrido completo

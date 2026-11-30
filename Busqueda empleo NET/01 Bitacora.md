@@ -7,6 +7,7 @@ actualizado: 2026-11-30
 Registro fechado, lo más reciente arriba. Se actualiza cada vez que cambia la memoria del proyecto.
 
 ## 2026-11-30
+- Ajustes a [[18 Clase 1 Redes e Internet]] tras la revisión de Alex: el viaje final queda en el orden DNS → SYN → ruta y MAC del siguiente salto → sale → handshake, presentado como HTTPS sobre TCP con la excepción de HTTP/3; definiciones más precisas de TCP (flujo de bytes en orden, la conexión puede fallar), UDP (menos mecanismos, rendimiento según el caso) y "respuesta no autoritativa"; diagnóstico de 5 minutos "la app no abre" con 3 casos al cierre de la sesión 3; cronograma por sesión con las prácticas incluidas; capas OSI completas y lista larga de puertos como repaso opcional. Mazo `fundamentos/1-redes` pasa a 48 tarjetas en [[13 Plan de memorizacion]].
 - Alex quiere dominar la web y sus protocolos; ruta de 7 bloques registrada en [[02 Contexto y perfil]] (sigue los niveles 1 a 7 del [[05 Arbol de fundamentos]]). Creada la clase del bloque 1, [[18 Clase 1 Redes e Internet]] (+ PDF): 3 sesiones de 1.5 h con definiciones de entrevista, prácticas en PowerShell, anclas a IIS, bindings y la cadena de conexión a Oracle, y el viaje de una URL hasta TCP. Mazo nuevo `fundamentos/1-redes` (46 tarjetas) en [[13 Plan de memorizacion]]. Enlazada a sus días originales (19 y 24 oct) en [[04 Calendario dia por dia]]; la recalendarización sigue pendiente.
 
 ## 2026-11-09
