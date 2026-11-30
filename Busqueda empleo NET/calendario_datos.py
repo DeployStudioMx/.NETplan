@@ -109,7 +109,8 @@ d("2026-10-18", "descanso", "15 min", "Descanso", DESC)
 
 # ---------- Semana 3 ----------
 d("2026-10-19", "teoria", "1.5 h", "1. Redes: lo básico",
-  ["Cliente/servidor, IP, DNS, puertos, localhost",
+  ["Clase: 18 Clase 1 Redes e Internet, sesión 1 (nota + PDF; se estudia desde el 30 nov)",
+   "Cliente/servidor, IP, DNS, puertos, localhost",
    "ipconfig: ubicar tu IP privada y tu gateway",
    "nslookup disioperaciones.com",
    "Glosario: IP, DNS, puerto, localhost"])
@@ -131,7 +132,8 @@ d("2026-10-23", "busqueda", "1 h", "LinkedIn",
    "Versión corta en inglés",
    "Activar Open to Work solo para reclutadores"])
 d("2026-10-24", "teoria", "4 h", "1. Redes a fondo",
-  ["Capas TCP/IP y OSI; encapsulamiento (1 h)",
+  ["Clase: 18 Clase 1 Redes e Internet, sesiones 2 y 3",
+   "Capas TCP/IP y OSI; encapsulamiento (1 h)",
    "TCP vs. UDP y three-way handshake (30 min)",
    "MAC, IP pública/privada, subredes CIDR, router, NAT, DHCP (1 h)",
    "Resolución DNS completa y registros A, CNAME, MX, TXT (30 min)",

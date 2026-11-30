@@ -1,10 +1,13 @@
 ---
 tags: [busqueda-empleo, bitacora]
-actualizado: 2026-11-09
+actualizado: 2026-11-30
 ---
 # Bitácora
 
 Registro fechado, lo más reciente arriba. Se actualiza cada vez que cambia la memoria del proyecto.
+
+## 2026-11-30
+- Alex quiere dominar la web y sus protocolos; ruta de 7 bloques registrada en [[02 Contexto y perfil]] (sigue los niveles 1 a 7 del [[05 Arbol de fundamentos]]). Creada la clase del bloque 1, [[18 Clase 1 Redes e Internet]] (+ PDF): 3 sesiones de 1.5 h con definiciones de entrevista, prácticas en PowerShell, anclas a IIS, bindings y la cadena de conexión a Oracle, y el viaje de una URL hasta TCP. Mazo nuevo `fundamentos/1-redes` (46 tarjetas) en [[13 Plan de memorizacion]]. Enlazada a sus días originales (19 y 24 oct) en [[04 Calendario dia por dia]]; la recalendarización sigue pendiente.
 
 ## 2026-11-09
 - CV v3 terminado en [[17 CV]], con [[17 CV.docx]] y [[17 CV.pdf]] (2 páginas, una columna, apto para ATS). Datos de Alex: entrada a DiSí el 2 abr 2024, titulado con cédula, inglés A2, sin GitHub por ahora, Probiomed solo como fechas. Perfil actualizado en [[02 Contexto y perfil]]. Hecho en Word y no en Claude Docs, porque esos documentos viven en la cuenta de la organización de DiSí.
@@ -119,6 +122,8 @@ Registro fechado, lo más reciente arriba. Se actualiza cada vez que cambia la m
 - [ ] **Prioridad:** decidir con Alex un plan de inglés (está en A2 y el 87% de las vacantes lo piden), y qué hacer con las otras brechas que el plan no cubre: framework de front end y nube ([[16 Vacantes]])
 - [ ] Preparar guion de proyectos de DiSí: una explicación de 2 minutos por logro del CV, con la tabla "Defensa en entrevista" de [[17 CV]]
 - [ ] Simulacro de entrevista técnica (diagnóstico)
+- [ ] Ruta web, bloque 1: estudiar las 3 sesiones de [[18 Clase 1 Redes e Internet]], contestar las 10 preguntas de entrevista para calificarlas en [[14 Evaluaciones]]; después, bloque 2 (DNS a fondo y HTTP, nivel 2 del árbol)
+- [ ] Decidir el plan de 2 meses según el mercado: horas por semana, fusionar o no con el plan de 12 semanas, inglés y front end ([[16 Vacantes]])
 - [ ] Estudiar el árbol de fundamentos (niveles 0 a 7), semanas 1 a 7
 - [ ] Conectar Google Calendar vía API y agendar bloques de estudio (semana 8)
     - [ ] Paso 1: proyecto en Google Cloud + credentials.json

@@ -1,6 +1,6 @@
 ---
 tags: [busqueda-empleo, indice]
-actualizado: 2026-11-08
+actualizado: 2026-11-30
 ---
 # Búsqueda de empleo .NET — Índice
 
@@ -39,6 +39,7 @@ Busqueda empleo NET/
 ├── 15 Dudas resueltas.md                ← dudas fuera de clase, con respuesta y tarjetas
 ├── 16 Vacantes.md                       ← sondeos del mercado: sueldos, modalidad, tecnologías y vacantes que empatan
 ├── 17 CV.md / .docx / .pdf              ← CV: decisiones, texto vigente y versiones (el .docx y el .pdf los genera cv_docx.js)
+├── 18 Clase 1 Redes e Internet.md / .pdf ← bloque 1 de la ruta web (nivel 1 del árbol): IP, puertos, capas, TCP/UDP, NAT, DNS
 ├── calendario_datos.py                  ← contenido día por día del calendario (fuente)
 ├── calendario_render.py                 ← genera 04 Calendario .md + .pdf
 ├── clase_pdf.py                         ← genera el .pdf de una nota de clase (pandoc + Chrome)
@@ -93,6 +94,7 @@ Busqueda empleo NET/
 - [[15 Dudas resueltas]] — dudas fuera de clase
 - [[16 Vacantes]] — sondeos del mercado de vacantes .NET
 - [[17 CV]] · [[17 CV.pdf|PDF]] — CV: formato, texto vigente y versiones
+- [[18 Clase 1 Redes e Internet]] · [[18 Clase 1 Redes e Internet.pdf|PDF]] — bloque 1 de la ruta web: redes hasta TCP
 
 ## Originales en Claude Docs
 | Nota | Enlace |

@@ -53,5 +53,6 @@ Redactados como logros en [[17 CV]]. **Escala real (Alex, 2026-11-08):** no son 
 - Horario: ~12 h por semana (detalle en [[03 Plan para huir de DiSi]] y [[04 Calendario dia por dia]]).
 
 ## Objetivo
+- **Dominar la web y sus protocolos** (2026-11-30): Alex quiere entender todo lo que pasa en una petición web. Ruta acordada en 7 bloques que siguen los niveles 1 a 7 del [[05 Arbol de fundamentos]]: redes mínimas, DNS, HTTP a fondo, HTTPS/TLS, servidores (IIS, proxies), APIs REST y autenticación, y lo moderno (HTTP/2 y 3, WebSockets, CORS). Meta medible: contar sin mirar qué pasa al escribir una URL y diagnosticar dónde falla. Bloque 1 en [[18 Clase 1 Redes e Internet]].
 - Corto plazo: puesto .NET mid-senior con 30k MXN netos.
 - Después del plan: llegar a senior siguiendo [[07 Ruta a NET senior]].

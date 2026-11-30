@@ -1,6 +1,6 @@
 ---
 tags: [busqueda-empleo, calendario]
-actualizado: 2026-10-12
+actualizado: 2026-11-30
 ---
 > Generado por calendario_render.py desde calendario_datos.py. No editar a mano: cambia los datos y vuelve a generar.
 > Versión en PDF: [[04 Calendario dia por dia.pdf]] · Resumen semanal en [[03 Plan para huir de DiSi]] · Vista interactiva (artifact): https://claude.ai/artifact/737Dvitbv6Eds9XijvuBJA
@@ -156,6 +156,7 @@ Horario: lunes teoría (1.5 h) · martes a jueves código C# (1.5 h) · viernes 
 
 ### Lunes 19 oct · Teoría · 1.5 h
 **1. Redes: lo básico**
+- [ ] Clase: [[18 Clase 1 Redes e Internet]], sesión 1 (nota + PDF; se estudia desde el 30 nov)
 - [ ] Cliente/servidor, IP, DNS, puertos, localhost
 - [ ] ipconfig: ubicar tu IP privada y tu gateway
 - [ ] nslookup disioperaciones.com
@@ -188,6 +189,7 @@ Horario: lunes teoría (1.5 h) · martes a jueves código C# (1.5 h) · viernes 
 
 ### Sábado 24 oct · Teoría · 4 h
 **1. Redes a fondo**
+- [ ] Clase: [[18 Clase 1 Redes e Internet]], sesiones 2 y 3
 - [ ] Capas TCP/IP y OSI; encapsulamiento (1 h)
 - [ ] TCP vs. UDP y three-way handshake (30 min)
 - [ ] MAC, IP pública/privada, subredes CIDR, router, NAT, DHCP (1 h)
