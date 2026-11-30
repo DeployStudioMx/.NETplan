@@ -98,6 +98,23 @@ Una **computadora servidor** es solo una computadora dedicada a correr programas
 
 **Analogía:** la IP es el **domicilio** de la máquina. Una carta necesita domicilio para llegar; un dato necesita IP. Y como en las cartas, cada envío lleva dos domicilios: el de **destino** y el de **origen** (el remitente), para que la respuesta sepa regresar.
 
+### Qué significa IPv4
+
+*(Duda de Alex al estudiar este bloque, 30 nov.)*
+
+> **Definición para entrevista: ¿qué es IPv4?**
+> **IPv4** es la **versión 4 del protocolo IP**: el conjunto de reglas con el que se mandan datos de una máquina a otra por Internet, publicado en 1981 y todavía el más usado. Sus direcciones miden **32 bits** (4 bytes) y se escriben como 4 números de 0 a 255: `192.168.1.10`. Su sucesor es **IPv6**, con direcciones de 128 bits.
+
+Desmenuzado:
+
+- **IP** es un **protocolo** (bloque 1): las reglas de cómo se escribe el domicilio de origen y destino en cada envío y cómo se pasa de red en red.
+- **v4** es simplemente su **número de versión**, como Windows 10 y Windows 11. Las versiones 1 a 3 fueron experimentos de los años setenta y nunca se usaron en el mundo real; la 4 fue la primera que se adoptó en todo Internet. El número 5 se usó para otro protocolo experimental, por eso la siguiente versión es la **6**.
+- Cuando alguien dice **"una IPv4"** se refiere a **una dirección** que sigue las reglas de esa versión: los 4 números con puntos. El protocolo es IPv4; la dirección es una dirección IPv4.
+
+**Analogía:** es como el formato de los domicilios en México. El formato (calle, número, colonia, código postal) es el protocolo; "Insurgentes Sur 123, Del Valle, 03100" es una dirección escrita con ese formato. Si cambia el formato (por ejemplo, códigos postales más largos), cambia la versión, pero la idea de "domicilio" sigue siendo la misma.
+
+**Dónde lo ves:** en `ipconfig`, la línea "Dirección IPv4" es tu dirección en la versión 4. Debajo casi siempre aparece también una "Dirección IPv6 de vínculo local": tu computadora habla **las dos versiones a la vez** (a eso se le llama *dual stack*), y usa la que entienda el otro lado.
+
 ### Por qué cada número va de 0 a 255
 
 Ya lo sabes por la clase 0.1: una IPv4 son **4 bytes** = 32 bits, y un byte guarda de 0 a 255. Cada uno de los 4 números (se llaman **octetos**, porque son 8 bits) es un byte.
@@ -694,7 +711,7 @@ Contéstalas en voz alta en menos de 30 segundos cada una. Si la pregunta tiene 
 
 ## Tarjetas de repaso
 
-Formato del plugin Spaced Repetition de Obsidian, mazo `fundamentos/1-redes` ([[13 Plan de memorizacion]]).
+Formato del plugin Spaced Repetition de Obsidian, mazo `fundamentos/1-redes` y su submazo `…/dudas` ([[13 Plan de memorizacion]]). Las tarjetas de errores están en [[14 Evaluaciones]].
 
 #flashcards/fundamentos/1-redes ¿Qué es un protocolo? (definición de entrevista)::Un conjunto de reglas acordadas sobre cómo se comunican dos partes: qué se dice, en qué orden y en qué formato
 #flashcards/fundamentos/1-redes ¿Qué es Internet?::Una red de redes: millones de redes conectadas entre sí que siguen los mismos protocolos
@@ -702,6 +719,9 @@ Formato del plugin Spaced Repetition de Obsidian, mazo `fundamentos/1-redes` ([[
 #flashcards/fundamentos/1-redes En DiSí, ¿de quién es cliente tu app que corre en IIS?::De Oracle: para el navegador es servidor, para la base de datos es cliente
 #flashcards/fundamentos/1-redes ¿Qué es una dirección IP? (definición de entrevista)::El número que identifica a una máquina en una red para que los datos sepan a dónde ir; en IPv4 son 4 bytes
 #flashcards/fundamentos/1-redes ¿Por qué cada número de una IPv4 va de 0 a 255?::Cada número es un byte (un octeto de 8 bits); la IPv4 completa son 32 bits
+#flashcards/fundamentos/1-redes/dudas ¿Qué es IPv4? (definición de entrevista)::La versión 4 del protocolo IP, la más usada; direcciones de 32 bits (4 bytes) escritas como 4 números de 0 a 255
+#flashcards/fundamentos/1-redes/dudas ¿Qué significa el "v4" de IPv4?::Es el número de versión del protocolo IP; su sucesor es IPv6 (la 5 fue un protocolo experimental)
+#flashcards/fundamentos/1-redes/dudas ¿Protocolo IPv4 vs. dirección IPv4?::El protocolo son las reglas para mandar datos entre máquinas; la dirección es el número de 4 bytes que sigue esas reglas
 #flashcards/fundamentos/1-redes ¿Cuántos bits tiene una IPv6 y cómo se escribe?::128 bits (16 bytes), en hexadecimal, 8 grupos de 4 dígitos
 #flashcards/fundamentos/1-redes ¿Cuáles son los 3 rangos de IP privada?::10.x.x.x · 172.16 a 172.31.x.x · 192.168.x.x
 #flashcards/fundamentos/1-redes ¿IP pública vs. privada? (definición de entrevista)::La privada solo existe dentro de una red local y se repite en otras; la pública es única en Internet y la comparte el router

@@ -79,9 +79,10 @@ flashcards
 │       └── dudas                   8
 └── fundamentos
     ├── 0-1-datos                  17
-    └── 1-redes                    48  (+ errores = 50)
-        └── errores                 2
-                         Total:   262
+    └── 1-redes                    48  (+ sus submazos = 53)
+        ├── errores                 2
+        └── dudas                   3
+                         Total:   265
 ```
 
 Si los números no coinciden, avísame con una captura antes de repasar.
@@ -115,6 +116,7 @@ Al repasar, la etiqueta no se ve: solo la pregunta. Los errores y las dudas de u
 | `flashcards/csharp/lab-primer-proyecto` | Laboratorio del 6 oct | [[12 Clase Primer proyecto por CLI]] |
 | `flashcards/fundamentos/1-redes` | Clase 1 Redes e Internet (bloque 1 de la ruta web) | [[18 Clase 1 Redes e Internet]] |
 | `flashcards/fundamentos/1-redes/errores` | Lo que fallaste de la clase 1 | [[14 Evaluaciones]] |
+| `flashcards/fundamentos/1-redes/dudas` | Lo que preguntaste al estudiar la clase 1 | [[18 Clase 1 Redes e Internet]] |
 
 Nombres de las unidades que siguen: `csharp/s2-anatomia-proyecto`, `csharp/s3-tipos`, `fundamentos/0-1-texto`, `fundamentos/0-2-hardware`, etc. Cada unidad nueva se agrega a esta tabla y al [[#Registro de unidades|registro de unidades]].
 
@@ -252,7 +254,7 @@ Una fila por unidad. Se actualiza cuando estudias una unidad nueva y después de
 | Teoría C#, sección 6 | `csharp/s6-metodos` | 18 | — | — | — | Sin estudiar |
 | Teoría C#, sección 7 | `csharp/s7-convenciones` | 12 | — | — | — | Sin estudiar |
 | Clase 0.1 Datos | `fundamentos/0-1-datos` | 17 | Por confirmar | — | — | Por confirmar si ya se estudió |
-| Clase 1 Redes e Internet | `fundamentos/1-redes` | 50 (48 + 2 errores) | Desde el 30 nov (3 sesiones) | Al día siguiente de la sesión 3 | 30 nov: examen previo (línea base) · día 8 después de la sesión 3: preguntas de entrevista | Examen previo hecho; sesión 1 en curso |
+| Clase 1 Redes e Internet | `fundamentos/1-redes` | 53 (48 + 2 errores + 3 dudas) | Desde el 30 nov (3 sesiones) | Al día siguiente de la sesión 3 | 30 nov: examen previo (línea base) · día 8 después de la sesión 3: preguntas de entrevista | Examen previo hecho; sesión 1 en curso |
 | Laboratorio 6 oct | `csharp/lab-primer-proyecto` | 27 (15 + 4 errores + 8 dudas) | 24 oct (en curso: laboratorios 0 a 2) | 25 oct | 24 oct, lab 2: 7.5 | Falta el laboratorio 3 (en curso) |
 
 ## Historia para recordar el recorrido completo
