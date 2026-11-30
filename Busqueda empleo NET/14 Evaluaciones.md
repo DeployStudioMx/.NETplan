@@ -1,6 +1,6 @@
 ---
 tags: [busqueda-empleo, evaluaciones]
-actualizado: 2026-10-24
+actualizado: 2026-11-30
 ---
 > Registro de cada vez que Alex contesta preguntas de repaso o de entrevista y Claude lo califica · los conceptos débiles entran al [[13 Plan de memorizacion]] · dudas en [[15 Dudas resueltas]] · perfil en [[02 Contexto y perfil]] · avance en [[01 Bitacora]]
 
@@ -12,9 +12,45 @@ Cada evaluación registra la calificación, lo que faltó y una tarjeta por cada
 
 | Fecha | Tema | Calificación | Conceptos débiles |
 | --- | --- | --- | --- |
+| 2026-11-30 | [[18 Clase 1 Redes e Internet]], examen previo (antes de estudiar) | **Línea base, sin calificación:** 2 bien, 2 casi, 1 parcial, 1 error, 1 sin respuesta | `localhost` no es un puerto; TCP y UDP; NAT como razón de que no entren a tu laptop |
 | 2026-10-24 | [[12 Clase Primer proyecto por CLI]], laboratorio 2 | **45 / 60 (7.5)** | `TargetFramework` no es la versión del SDK; `Main` se genera al compilar, no al ejecutar; qué guarda el `.pdb` |
 | 2026-10-19 | [[10 Teoria de CSharp]], sección 2 (repaso) | **16 / 30 (5.3)** | Qué genera el compilador (no es `Program.cs`), qué hay en `obj`, por qué `bin` y `obj` no van a Git |
 | 2026-10-13 | [[10 Teoria de CSharp]], sección 1 (repaso) | **55 / 80 (6.9)** | Código máquina por arquitectura, qué trae el SDK y qué va en producción, qué hace el host vs. el CLR, qué contiene una DLL nativa y el manifiesto |
+
+---
+
+## 2026-11-30 · Examen previo de la clase 1: Redes e Internet
+
+Las 7 preguntas del examen previo de [[18 Clase 1 Redes e Internet]], contestadas **antes de estudiar**. No se califican: sirven de línea base para comparar con las 10 preguntas de entrevista al terminar las 3 sesiones, y para saber qué bloques leer con más atención.
+
+### Respuestas de Alex (textuales)
+
+1. Una direccion IP es la identificacion de mi equipo en la red, ya sea local o en internet
+2. el puerto es necesario para llegar a algun lugar o aplicacion en concreto
+3. localhost es un puerto abierto en mi equipo
+4. el dns traduce los nombres de las direcciones ip
+5. no se que son
+6. me imagino que hay un firewall protegiendo los accesos de la red a mi laptop
+7. espero una respuesta de un servidor que resuelva el nombre de la url y me lleve al servidor web
+
+### Diagnóstico
+
+| # | Pregunta | Estado | Qué ya sabías | Qué falta o se corrige | Bloque |
+| --- | --- | --- | --- | --- | --- |
+| 1 | ¿Qué es una IP? | Bien | Identifica a tu equipo, y notaste que hay red local e Internet (la idea de IP privada y pública) | Que es un **número**: en IPv4, 4 bytes | 2 |
+| 2 | ¿Para qué el puerto si ya tienes la IP? | Bien | La idea central: el puerto lleva a una **aplicación** concreta | Por qué hace falta: en una máquina hay muchos programas usando la red al mismo tiempo, y un servidor **escucha** en un puerto conocido | 3 |
+| 3 | ¿Qué es `localhost`? | Error | Que tiene que ver con tu propio equipo | **Corrección:** `localhost` **no es un puerto**: es el **nombre de tu propia máquina**, con la IP `127.0.0.1`, y lo que mandas ahí no sale a la red. En `localhost:44300`, `localhost` es la máquina y `44300` es el puerto: son dos piezas distintas | 2 |
+| 4 | ¿Qué hace el DNS? | Casi | Traduce entre nombres e IPs | Precisa la dirección: traduce **un nombre de dominio a una IP** (`google.com` → `142.250.190.14`), y lo hace preguntando por niveles (raíz, `.com`, servidor autoritativo) | 8 |
+| 5 | ¿TCP vs. UDP? | Sin respuesta | — | Es el bloque nuevo para ti: TCP abre conexión y entrega los bytes en orden, reenviando lo perdido; UDP manda sin conexión ni reenvíos | 5 |
+| 6 | ¿Por qué no pueden entrar directo a tu laptop? | Parcial | Un firewall puede bloquear conexiones, y eso es cierto | La razón principal es **NAT**: tu laptop tiene IP **privada** y el router solo deja entrar respuestas a conexiones que alguien de adentro abrió. Aunque no hubiera firewall, una conexión que nadie de adentro abrió no tiene a quién entregarse | 7 |
+| 7 | ¿Qué pasa al escribir una dirección? | Casi | El orden correcto de las dos primeras grandes etapas: primero DNS y luego el servidor web | Lo que pasa entre una y otra: el puerto 443, el SYN de TCP, la ruta hacia la puerta de enlace, NAT y el handshake. Es el bloque 9 completo | 9 |
+
+**Lectura general:** tienes buena intuición de **para qué sirve** cada pieza (IP, puerto, DNS), aunque todavía no sabes **cómo funciona**. Los huecos de verdad son transporte (TCP y UDP) y la salida a Internet (NAT, gateway). El error de la 3 es el mismo patrón de **piezas** de evaluaciones anteriores (SDK vs. TFM): mezclar dos partes que van juntas, aquí la máquina y el puerto. Lee con más atención los bloques **2, 5 y 7**.
+
+### Tarjetas de los errores
+
+#flashcards/fundamentos/1-redes/errores ¿localhost es un puerto?::No; es el nombre de tu propia máquina (IP 127.0.0.1). En localhost:44300, localhost es la máquina y 44300 el puerto
+#flashcards/fundamentos/1-redes/errores ¿Por qué no pueden entrar directo a tu laptop: solo por el firewall?::No; sobre todo por NAT: tu laptop tiene IP privada y el router solo deja entrar respuestas a conexiones abiertas desde adentro
 
 ---
 

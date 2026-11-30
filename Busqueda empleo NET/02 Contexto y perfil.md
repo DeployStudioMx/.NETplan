@@ -42,6 +42,7 @@ Redactados como logros en [[17 CV]]. **Escala real (Alex, 2026-11-08):** no son 
 - 2026-10-24, laboratorio 2: 7.5, su mejor calificación; ya contesta todas las partes. Confunde todavía **momentos** (compilar vs. ejecutar) y **piezas** (SDK vs. TFM) ([[14 Evaluaciones]]).
 - 2026-10-24, dudas en el laboratorio 3: cómo imprimir en C#, qué es `checked` (no lo había entendido de la sección 3.11) → [[15 Dudas resueltas]].
 - **Sabe usar, no sabe explicar** (2026-10-24): en el laboratorio 3 usó `List<object>`, `foreach`, `switch` como expresión con patrones de tipo, tuplas y `ToString()`, pero no puede explicarlos. Al llegar a cada tema, explicarlo desde cero como si no lo conociera y conectarlo con su código ([[12 Clase Primer proyecto por CLI]]). Temas: sección 4 (`foreach`, `switch`), semana 2 (`object`, `ToString`), semana 3 (colecciones, genéricos, patrones de tipo, tuplas).
+- 2026-11-30, examen previo de redes ([[14 Evaluaciones]]): buena intuición de **para qué sirve** cada pieza (IP, puerto, DNS), pero no de **cómo funciona**. Dijo que `localhost` es un puerto: otra vez el patrón de confundir **piezas** que van juntas (máquina vs. puerto, como SDK vs. TFM). Huecos: TCP/UDP y NAT.
 - Usa las técnicas de estudio de [[11 Clase 0.1 Datos]] y el sistema de repaso de [[13 Plan de memorizacion]] para retener a largo plazo.
 
 ## Lo que dice el mercado
